@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijayavarthini V | Advocate & Maritime Law Specialist</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- ADVANCED CSS & STYLING --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: rgba(255, 255, 255, 0.03);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --accent-gold: #c5a059;
+            --accent-hover: #e3bc6e;
+            --text-main: #f0f0f0;
+            --text-muted: #9ca3af;
+            --font-main: 'Cinzel', serif; /* Elegant serif for headings */
+            --font-body: 'Inter', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic Background Effect */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.05) 0%, rgba(10, 10, 10, 0) 70%);
+            top: -300px;
+            left: -300px;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.3s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .logo {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* Sections & Layout */
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2.section-title {
+            font-family: var(--font-main);
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 50px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Hero Section */
+        #home {
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: var(--font-main);
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInTop 1s forwards 0.5s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            min-height: 40px; /* For typing effect */
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            opacity: 0;
+            animation: fadeInTop 1s forwards 1s;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            opacity: 0;
+            animation: fadeInTop 1s forwards 1.5s;
+        }
+
+        .btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Grid Cards (Glassmorphism) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            padding: 40px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.4s, background 0.4s;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(197, 160, 89, 0.05);
+            border-color: var(--accent-gold);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--surface-border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            transform: translateX(50px);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-gold);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -8px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--surface-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+        }
+
+        .timeline-content h3 { color: var(--accent-gold); font-family: var(--font-main); }
+        .timeline-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; display: block; }
+
+        /* Contact Details */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info p { margin-bottom: 20px; font-size: 1.2rem; }
+        .contact-info i { color: var(--accent-gold); margin-right: 15px; width: 20px; }
+
+        /* Animations */
+        @keyframes fadeInTop {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+            transition: all 0.8s ease-out;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow" id="mouse-glow"></div>
+
+    <nav>
+        <div class="logo">V.V</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#experience">Experience</a>
+            <a href="#publications">Publications</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <h1 class="hero-title">VIJAYAVARTHINI V</h1>
+        <div class="hero-subtitle" id="typed-text"></div>
+        <p class="hero-desc">
+            A committed legal professional focused on building strong expertise in shipping, admiralty, and international trade regulations. Bringing rigorous analytical reasoning and practical application to the complex landscape of maritime legal principles and corporate compliances.
+        </p>
+        <a href="#contact" class="btn">Retain Counsel</a>
+    </section>
+
+    <section id="expertise">
+        <h2 class="section-title reveal">Core Competencies</h2>
+        <div class="grid-container">
+            <div class="card reveal">
+                <i class="fa-solid fa-anchor"></i>
+                <h3>Maritime Law & Admiralty</h3>
+                <p>Specialized focus on vessel arrest procedures, maritime claims, and international shipping regulations under current legislative frameworks.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fa-solid fa-file-contract"></i>
+                <h3>Commercial & Contract Law</h3>
+                <p>Expertise in drafting rigorous commercial contracts, analyzing legal documents, and navigating corporate social responsibility mandates.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Litigation & Mediation</h3>
+                <p>Strategic problem-solving for property disputes and civil law, combined with certified training in alternative dispute resolution and successful mediation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title reveal">Trajectory</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-date">2025 - 2027 (Pursuing)</span>
+                    <h3>Master of Laws (LLM)</h3>
+                    <p>School of Excellence in Law - TNDALU, Chennai. Advanced legal academic research with a focus on comprehensive legal frameworks.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-date">Feb 2025</span>
+                    <h3>AJK Law Firm, Tindivanam</h3>
+                    <p>Legal Intern. Gained practical exposure in civil law, assisted in legal research, drafted documents, and observed critical court proceedings regarding contracts and property disputes.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <span class="timeline-date">2022 - 2025</span>
+                    <h3>Bachelor of Laws (LLB)</h3>
+                    <p>Saraswathy Law College, Tindivanam. Aggregate: 69.13%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications">
+        <h2 class="section-title reveal">Intellectual Contributions</h2>
+        <div class="grid-container">
+            <div class="card reveal">
+                <i class="fa-solid fa-book-journal-whills"></i>
+                <h3>International Publication</h3>
+                <p><strong>"Legal Reforms for Strengthening Judicial Accountability and Enhancing Public Confidence in Court"</strong></p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Int. Journal for Multidisciplinary Research (Nov-Dec 2025)</p>
+            </div>
+            <div class="card reveal">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <h3>National Seminar</h3>
+                <p><strong>"Ruined Manastry In Jhumpa Lahiri's Interpreter Of Maladies"</strong></p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Shanmuga Industries Arts & Science College (Feb 2019)</p>
+            </div>
+             <div class="card reveal">
+                <i class="fa-solid fa-certificate"></i>
+                <h3>NPTEL Certification</h3>
+                <p><strong>Artificial Intelligence, Law and Justice</strong></p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Completed rigorous academic training intersecting modern technology with foundational justice frameworks. (Aug-Oct 2025)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title reveal">Establish Contact</h2>
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <p><i class="fa-solid fa-gavel"></i> Advocate Practicing before the Madras High Court</p>
+                <p><i class="fa-solid fa-envelope"></i> vijayavarthiniv@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +91 6379165142 / +91 8300575470</p>
+                <p><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/vijaya-varthini-084376353/" style="color: var(--accent-gold); text-decoration: none;">LinkedIn Profile</a></p>
+                <p><i class="fa-solid fa-location-dot"></i> Chennai, India</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Mouse Glow Effect
+        const glow = document.getElementById('mouse-glow');
+        document.addEventListener('mousemove', (e) => {
+            glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        });
+
+        // 2. Custom Typing Effect for Hero Subtitle
+        const texts = [
+            "Advocate, Madras High Court", 
+            "Specialist in Maritime Law & Admiralty", 
+            "Expert in Commercial Law Research",
+            "Master of Legislative Law (Pursuing)"
+        ];
+        let count = 0;
+        let index = 0;
+        let currentText = '';
+        let letter = '';
+        let isDeleting = false;
+        const typingElement = document.getElementById('typed-text');
+
+        (function type() {
+            if (count === texts.length) {
+                count = 0;
+            }
+            currentText = texts[count];
+
+            if (isDeleting) {
+                letter = currentText.slice(0, --index);
+            } else {
+                letter = currentText.slice(0, ++index);
+            }
+
+            typingElement.textContent = letter + '|';
+
+            let typeSpeed = 100;
+            if (isDeleting) { typeSpeed /= 2; }
+
+            if (!isDeleting && letter.length === currentText.length) {
+                typeSpeed = 2000; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && letter.length === 0) {
+                isDeleting = false;
+                count++;
+                typeSpeed = 500; // Pause before next word
+            }
+
+            setTimeout(type, typeSpeed);
+        }());
+
+        // 3. Scroll Reveal Animation using Intersection Observer
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+    </script>
+</body>
+</html>
